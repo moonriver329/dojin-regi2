@@ -1,0 +1,11 @@
+{
+  "name": "即売会 売上・在庫管理",
+  "short_name": "即売会管理",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f6f8",
+  "theme_color": "#ffffff",
+  "description": "同人誌即売会向けのローカル保存型売上・在庫管理アプリ",
+  "icons": []
+}

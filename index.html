@@ -3,234 +3,165 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#ffffff">
-<meta name="description" content="同人誌即売会向けのローカル保存型売上・在庫管理アプリ">
+<meta name="theme-color" content="#f5f6f8">
+<meta name="description" content="即売会向けの現金・在庫・売上管理アプリ">
 <link rel="manifest" href="./manifest.webmanifest">
-<title>即売会 売上・在庫管理</title>
+<title>即売会 売上管理</title>
 <style>
-:root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#20242a;background:#f5f6f8;font-synthesis:none}
-*{box-sizing:border-box}body{margin:0;padding:0 0 calc(76px + env(safe-area-inset-bottom));}
-header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #e5e7eb;padding:14px 16px}
-header h1{font-size:18px;margin:0 0 5px}header .sub{font-size:12px;color:#667085}
-main{max-width:760px;margin:0 auto;padding:14px}
-.panel{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:15px;margin:0 0 13px}
-h2{font-size:17px;margin:0 0 13px}h3{font-size:14px;margin:14px 0 8px}
-label{display:block;font-size:13px;color:#475467;margin:10px 0 5px}
-input,select,textarea{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid #d0d5dd;border-radius:9px;background:#fff;color:#20242a}
-input[type=number]{font-variant-numeric:tabular-nums}button{font:inherit;border:0;border-radius:10px;padding:12px 14px;background:#20242a;color:#fff;font-weight:650;min-height:44px}
-button.secondary{background:#eef0f3;color:#20242a}button.danger{background:#b42318}button:disabled{opacity:.45}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.actions button{flex:1}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.stat{background:#f8fafc;border-radius:10px;padding:12px}.stat small{display:block;color:#667085}.stat strong{display:block;font-size:23px;margin-top:4px;font-variant-numeric:tabular-nums}
-.row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #eef0f2}.row:last-child{border:0}
-.row .grow{flex:1;min-width:0}.row .name{font-weight:650}.muted{color:#667085;font-size:12px}.thumb{width:48px;height:48px;object-fit:cover;border-radius:7px;flex:none}
-.row input{max-width:100px}.row button{padding:8px 10px;min-height:38px}
-nav{position:fixed;bottom:0;left:0;right:0;z-index:10;background:#fff;border-top:1px solid #e5e7eb;padding:7px 8px calc(7px + env(safe-area-inset-bottom));display:flex;justify-content:space-around}
-nav button{background:transparent;color:#475467;font-size:12px;padding:8px 5px;min-height:44px;flex:1}
-nav button.active{color:#111827;background:#f1f3f5}
-.hidden{display:none!important}.notice{font-size:13px;padding:10px;border-radius:9px;background:#eff8ff;color:#175cd3;margin:8px 0}
-.warn{background:#fffaeb;color:#93370d}.error{background:#fef3f2;color:#b42318}
-.big{font-size:28px;font-weight:750;font-variant-numeric:tabular-nums}
-.money{font-variant-numeric:tabular-nums}.right{text-align:right}
-hr{border:0;border-top:1px solid #eef0f2;margin:12px 0}
-.inline{display:flex;gap:8px;align-items:center}.inline>*{flex:1}
-small.help{color:#667085;display:block;margin-top:5px}
-footer{font-size:11px;color:#98a2b3;text-align:center;padding:15px}
-@media(min-width:600px){main{padding:22px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+:root{--bg:#f4f6f8;--card:#fff;--ink:#20242b;--muted:#727985;--line:#e7eaf0;--blue:#2563eb;--blue-soft:#edf3ff;--green:#15803d;--red:#b42318;--amber:#a16207;--shadow:0 3px 14px rgba(24,39,75,.06);--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;padding-bottom:calc(78px + env(safe-area-inset-bottom));-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.app{max-width:760px;margin:auto;min-height:100vh}.topbar{position:sticky;top:0;z-index:5;background:rgba(244,246,248,.94);backdrop-filter:blur(12px);padding:calc(12px + env(safe-area-inset-top)) 16px 12px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(220,225,232,.75)}.brand{font-size:18px;font-weight:800;letter-spacing:.01em}.top-actions{display:flex;gap:8px}.iconbtn{width:40px;height:40px;border:1px solid var(--line);background:white;border-radius:13px;font-size:18px}
+main{padding:16px;max-width:760px;margin:auto}.screen{display:none}.screen.active{display:block}.eyebrow{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.04em}.h1{font-size:23px;line-height:1.3;margin:3px 0 15px;font-weight:800}.h2{font-size:16px;font-weight:800;margin:20px 0 10px}.sub{font-size:13px;color:var(--muted);line-height:1.6}.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:0 0 12px;box-shadow:var(--shadow)}.event-card{background:linear-gradient(135deg,#fff,#f7f9ff)}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.row.start{align-items:flex-start}.stack{display:flex;flex-direction:column;gap:8px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{background:white;border:1px solid var(--line);border-radius:16px;padding:15px;text-align:left;min-height:126px;display:flex;flex-direction:column;gap:7px;box-shadow:var(--shadow);color:var(--ink)}.tile .ico{font-size:23px}.tile b{font-size:15px}.tile small{font-size:12px;color:var(--muted)}.tile .go{margin-top:auto;color:var(--blue);font-size:13px;font-weight:700}.big-number{font-size:30px;font-weight:850;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.metric{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}.muted{color:var(--muted)}.positive{color:var(--green)}.negative{color:var(--red)}.badge{display:inline-flex;align-items:center;padding:5px 9px;border-radius:99px;font-size:11px;font-weight:800;background:#eef1f5;color:#5d6572;white-space:nowrap}.badge.blue{background:var(--blue-soft);color:var(--blue)}.badge.green{background:#eaf7ee;color:var(--green)}.badge.amber{background:#fff5df;color:var(--amber)}.btn{border:0;border-radius:13px;padding:13px 15px;min-height:48px;background:var(--blue);color:#fff;font-weight:800;width:100%;box-shadow:0 3px 8px rgba(37,99,235,.15)}.btn.secondary{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none}.btn.danger{background:#fff;color:var(--red);border:1px solid #f0c9c6;box-shadow:none}.btn.success{background:#15803d}.btn.small{width:auto;min-height:38px;padding:8px 12px;font-size:13px}.btnrow{display:flex;gap:8px}.btnrow>*{flex:1}.field{display:flex;flex-direction:column;gap:6px;margin:10px 0}.field label{font-size:12px;font-weight:750;color:#59616d}.input,select,textarea{width:100%;border:1px solid #dce1e8;background:#fff;border-radius:12px;padding:12px 13px;min-height:46px;color:var(--ink);outline:none}.input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.1)}.input.num{text-align:right;font-size:18px;font-weight:750;font-variant-numeric:tabular-nums}.divider{height:1px;background:var(--line);margin:12px 0}.nav{position:fixed;z-index:10;bottom:0;left:0;right:0;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);max-width:760px;margin:auto}.nav button{border:0;background:transparent;color:#858c97;padding:5px 2px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:700}.nav button .ni{font-size:20px}.nav button.active{color:var(--blue)}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:18px 0 10px}.section-head h3{font-size:15px;margin:0}.list-card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:13px;margin-bottom:9px}.product-row{display:flex;gap:11px;align-items:center}.thumb{width:54px;height:54px;border-radius:11px;object-fit:cover;background:#f0f2f5;flex:none}.thumb.empty{display:none}.product-main{min-width:0;flex:1}.product-main b{display:block;overflow-wrap:anywhere}.product-meta{font-size:12px;color:var(--muted);margin-top:4px}.stock-input{width:92px;text-align:right;font-size:18px;font-weight:800;padding:10px;border:1px solid #dce1e8;border-radius:11px}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.cal-head,.cal-day{display:flex;justify-content:center;align-items:center;min-height:39px;font-size:13px}.cal-head{color:var(--muted);font-weight:750}.cal-day{border:0;border-radius:10px;background:#f3f5f8;color:var(--ink);font-weight:700}.cal-day.blank{background:transparent}.cal-day.selected{background:var(--blue);color:#fff}.cal-day.registered{box-shadow:inset 0 0 0 2px #9bb8ff}.cal-day:disabled{opacity:.35}
+.denom-row{display:grid;grid-template-columns:1fr 105px 90px;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.denom-row:last-child{border:0}.denom-name{font-weight:750}.denom-sub{font-size:11px;color:var(--muted);margin-top:3px}.count-input{width:100%;text-align:right;padding:10px;border:1px solid #dce1e8;border-radius:10px;font-size:17px;font-weight:750}.subtotal{text-align:right;font-size:13px;font-weight:750;font-variant-numeric:tabular-nums}
+.checkline{display:flex;align-items:center;gap:9px;font-size:14px;margin:10px 0}.checkline .ok{color:var(--green);font-weight:900}.empty{text-align:center;padding:28px 12px;color:var(--muted);font-size:13px}.notice{padding:11px 12px;border-radius:12px;background:#fff7e8;color:#825b13;font-size:12px;line-height:1.6}.danger-text{color:var(--red)}.history-item{border-left:3px solid #a9bde8;padding-left:12px}.hidden{display:none!important}.file-label{display:block;text-align:center;border:1px dashed #b8c2d1;border-radius:13px;padding:13px;color:var(--blue);font-weight:750}
+@media(min-width:600px){main{padding:22px}.topbar{padding-left:22px;padding-right:22px}.grid2{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
-<header><h1>即売会 売上・在庫管理</h1><div class="sub" id="headerSub">端末内にデータを保存します</div></header>
+<div class="app">
+<header class="topbar"><div class="brand">即売会 売上管理</div><div class="top-actions"><button class="iconbtn" aria-label="設定" onclick="showScreen('settings')">⚙</button></div></header>
 <main>
-<section id="home" class="view">
- <div class="panel"><h2>現在のイベント</h2><div id="eventSummary"></div>
- <label>イベント</label><select id="eventSelect"></select>
- <div class="actions"><button id="newEvent" class="secondary">イベントを作成</button><button id="newDay" class="secondary">開催日を追加</button></div>
- <label>開催日</label><select id="daySelect"></select></div>
- <div class="panel"><h2>現在の状況</h2><div class="grid">
- <div class="stat"><small>累計現金売上</small><strong id="homeCash">¥0</strong></div>
- <div class="stat"><small>累計商品売上</small><strong id="homeSales">¥0</strong></div>
- <div class="stat"><small>差額</small><strong id="homeDiff">¥0</strong></div>
- <div class="stat"><small>締め回数</small><strong id="homeCloses">0</strong></div></div>
- <div class="actions"><button data-go="cash">現金管理</button><button data-go="stock">在庫管理</button><button data-go="close">締め処理</button></div></div>
- <div class="panel"><h2>商品</h2><div id="homeProducts"></div><button id="goProducts" class="secondary">商品管理</button></div>
+<section id="home" class="screen active">
+<div class="eyebrow">EVENT DASHBOARD</div><h1 class="h1">今日の管理</h1>
+<div class="card event-card">
+<div class="row"><span class="eyebrow">現在のイベント</span><span id="eventStatus" class="badge blue">未設定</span></div>
+<div id="homeEvent" style="font-size:19px;font-weight:850;margin:8px 0 3px">イベントを登録してください</div>
+<div id="homeDate" class="sub">開催日未選択</div>
+<div class="divider"></div><button class="btn secondary" onclick="showScreen('events')">イベント・開催日を管理</button>
+</div>
+<div class="grid2">
+<button class="tile" onclick="showScreen('cash')"><span class="ico">💴</span><b>現金管理</b><small>金種・現金調整</small><span class="go">入力する →</span></button>
+<button class="tile" onclick="showScreen('inventory')"><span class="ico">📦</span><b>在庫管理</b><small>商品別・残数確認</small><span class="go">入力する →</span></button>
+<button class="tile" onclick="showScreen('closing')"><span class="ico">☑️</span><b>締め処理</b><small>現金・在庫の確定</small><span class="go">確認する →</span></button>
+<button class="tile" onclick="showScreen('history')"><span class="ico">📊</span><b>売上確認</b><small>差額・履歴・集計</small><span class="go">確認する →</span></button>
+</div>
+<div class="section-head"><h3>直近の締め</h3><button class="btn small secondary" onclick="showScreen('history')">履歴を見る</button></div>
+<div id="latestClosing" class="card"><div class="empty">締め履歴はまだありません</div></div>
 </section>
 
-<section id="products" class="view hidden">
- <div class="panel"><h2>商品管理</h2><div class="notice">商品はイベント単位で管理します。過去の締め記録は商品編集後も保持されます。</div>
- <div id="productList"></div><hr><h3 id="productFormTitle">商品を追加</h3>
- <label>商品名</label><input id="pName" placeholder="例：新刊A">
- <label>販売価格（円）</label><input id="pPrice" type="number" min="0" step="1" inputmode="numeric" placeholder="1000">
- <label>商品画像（任意）</label><input id="pImage" type="file" accept="image/*">
- <div id="imagePreview"></div><div class="actions"><button id="saveProduct">保存</button><button id="cancelProduct" class="secondary">入力取消</button></div></div>
+<section id="events" class="screen">
+<div class="eyebrow">EVENT & DATE</div><h1 class="h1">イベント・開催日</h1>
+<div class="card">
+<div class="field"><label>イベント名</label><input id="eventName" class="input" placeholder="例：コミックマーケット○○"></div>
+<button class="btn" onclick="saveEvent()">イベント名を保存</button>
+</div>
+<div class="card">
+<div class="row"><b>開催日をカレンダーから選択</b><span class="badge blue">日付選択</span></div>
+<div class="row" style="margin:15px 0 10px"><button class="btn small secondary" onclick="moveMonth(-1)">‹ 前月</button><b id="monthLabel"></b><button class="btn small secondary" onclick="moveMonth(1)">翌月 ›</button></div>
+<div id="calendar" class="calendar"></div>
+<div class="divider"></div><div class="eyebrow">選択した開催日</div><div id="selectedDateLabel" class="metric" style="margin:5px 0 12px">日付を選択してください</div>
+<button class="btn" onclick="addEventDate()">この開催日を登録</button>
+</div>
+<div class="section-head"><h3>登録済み開催日</h3></div><div id="eventDates"></div>
 </section>
 
-<section id="cash" class="view hidden">
- <div class="panel"><h2>現金確認</h2><div class="muted">開始時点の現金合計と、締め時点で手元にある現金の枚数を入力してください。</div>
- <label>開始現金合計（円）</label><input id="startCashTotal" type="number" min="0" step="1" inputmode="numeric" placeholder="例：10000">
- <div id="cashInputs"></div>
- <hr><small>現金合計</small><div class="big" id="cashTotal">¥0</div><button id="saveCash" class="secondary">入力を一時保存</button></div>
- <div class="panel"><h2>現金調整</h2><label>区分</label><select id="cashAdjType"><option value="in">現金追加</option><option value="out">現金取り出し</option></select>
- <label>金額（円）</label><input id="cashAdjAmount" type="number" min="0" step="10" inputmode="numeric">
- <label>理由</label><input id="cashAdjReason" placeholder="例：お釣り用に追加">
- <button id="addCashAdj">調整を記録</button><div id="cashAdjList"></div></div>
+<section id="inventory" class="screen">
+<div class="eyebrow">STOCK MANAGEMENT</div><h1 class="h1">在庫管理</h1>
+<div class="card"><div class="eyebrow">今回の在庫計算売上（入力中）</div><div id="inventoryEstimate" class="big-number">¥0</div><div class="sub">開始在庫・調整・残数から計算</div></div>
+<div class="row"><h3 class="h2" style="margin:8px 0">商品別の残数</h3><button class="btn small secondary" onclick="openProductForm()">＋ 商品追加</button></div>
+<div id="inventoryList"></div>
+<button class="btn" onclick="saveInventory()">在庫入力を保存</button>
+<div class="notice" style="margin-top:12px">開催日ごとに開始在庫を登録します。前日の残数は自動引継ぎせず、当日の実数を入力してください。</div>
 </section>
 
-<section id="stock" class="view hidden">
- <div class="panel"><h2>在庫確認</h2><div class="muted">締め時点の残在庫を入力します。未入力と0個は区別されます。</div><div id="stockInputs"></div><button id="saveStock" class="secondary">入力を一時保存</button></div>
- <div class="panel"><h2>在庫調整</h2><label>商品</label><select id="stockAdjProduct"></select>
- <label>区分</label><select id="stockAdjType"><option value="in">追加搬入</option><option value="out">破損・紛失・取り置き等</option></select>
- <label>数量</label><input id="stockAdjQty" type="number" min="1" step="1" inputmode="numeric">
- <label>理由</label><input id="stockAdjReason" placeholder="理由を入力">
- <button id="addStockAdj">調整を記録</button><div id="stockAdjList"></div></div>
+<section id="cash" class="screen">
+<div class="eyebrow">CASH COUNT</div><h1 class="h1">現金確認</h1>
+<div class="row"><span class="sub" id="cashRound">開催日・締め回</span><span class="badge blue">入力中</span></div>
+<div class="card" style="margin-top:12px"><div class="eyebrow">入力中の現金合計</div><div id="cashTotal" class="big-number">¥0</div><div class="sub">金種の枚数から自動計算</div></div>
+<div class="card"><b>金種ごとの枚数</b><div id="denominations"></div><div class="divider"></div><div class="row"><b>合計</b><div id="cashTotalBottom" class="metric">¥0</div></div></div>
+<div class="card"><b>現金の追加・取り出し</b><div class="field"><label>種別</label><select id="cashAdjustType"><option value="add">現金を追加</option><option value="remove">現金を取り出し</option></select></div><div class="field"><label>金額（円）</label><input id="cashAdjustAmount" class="input num" type="number" min="1" inputmode="numeric" placeholder="例：1000"></div><div class="field"><label>理由</label><input id="cashAdjustReason" class="input" placeholder="例：釣銭を追加"></div><button class="btn secondary" onclick="addCashAdjustment()">調整履歴に追加</button><div id="cashAdjustments" class="sub" style="margin-top:10px"></div></div>
+<button class="btn" onclick="saveCash()">現金入力を保存</button>
 </section>
 
-<section id="close" class="view hidden">
- <div class="panel"><h2>締め内容の確認</h2><div id="closeValidation"></div><div class="grid">
- <div class="stat"><small>累計現金売上</small><strong id="closeCash">¥0</strong></div>
- <div class="stat"><small>累計商品売上</small><strong id="closeSales">¥0</strong></div>
- <div class="stat"><small>差額（現金−商品）</small><strong id="closeDiff">¥0</strong></div>
- <div class="stat"><small>今回期間 商品売上</small><strong id="closePeriod">¥0</strong></div></div>
- <div id="closeBreakdown"></div>
- <div class="notice warn">確定後の締めは削除・直接編集できません。誤りは履歴から取消し、新しい締めを行ってください。</div>
- <button id="confirmClose" disabled>この内容で締めを確定</button></div>
+<section id="closing" class="screen">
+<div class="eyebrow">CLOSING</div><h1 class="h1">締め処理</h1>
+<div class="card"><div class="row"><b>締め前チェック</b><span id="closingReady" class="badge amber">確認が必要</span></div><div id="closingChecks"></div></div>
+<div class="card"><div class="eyebrow">今回確定する累計値</div><div class="stack" style="margin-top:12px"><div><div class="sub">累計現金売上</div><div id="closingCash" class="big-number">¥0</div></div><div class="divider"></div><div><div class="sub">累計在庫計算売上</div><div id="closingStock" class="big-number">¥0</div></div><div class="divider"></div><div class="row"><b>累計差額</b><div id="closingDiff" class="metric">¥0</div></div></div></div>
+<div class="notice">締めを確定すると、この開催日の現金・在庫のスナップショットを履歴に保存します。確定後の修正は履歴に残る形で扱ってください。</div>
+<button class="btn success" style="margin-top:12px" onclick="confirmClosing()">締めを確定する</button>
 </section>
 
-<section id="history" class="view hidden">
- <div class="panel"><h2>締め履歴</h2><div id="historyList"></div></div>
+<section id="history" class="screen">
+<div class="eyebrow">SALES & HISTORY</div><h1 class="h1">売上・締め履歴</h1>
+<div class="card"><div class="eyebrow">現在の開催日・累計売上</div><div id="historyCash" class="big-number">¥0</div><div class="row"><span class="sub">現金売上</span><b id="historyCashSmall">¥0</b></div><div class="row"><span class="sub">商品売上</span><b id="historyStock">¥0</b></div><div class="row"><span class="sub">差額</span><b id="historyDiff">¥0</b></div></div>
+<div class="section-head"><h3>締め履歴</h3></div><div id="historyList"></div>
 </section>
 
-<section id="settings" class="view hidden">
- <div class="panel"><h2>データ管理</h2><p class="muted">データはこの端末・このブラウザ内に保存されます。端末故障やブラウザデータ消去に備え、定期的にバックアップしてください。</p>
- <div class="actions"><button id="exportData">JSONバックアップ</button><button id="importButton" class="secondary">JSONから復元</button></div><input id="importFile" type="file" accept="application/json,.json" class="hidden">
- <div class="notice warn">復元すると現在のデータをすべて置き換えます。復元前に現在のデータもバックアップしてください。</div></div>
- <div class="panel"><h2>アプリ情報</h2><div class="muted">バージョン 1.0.0 / ローカル保存型PWA</div><p class="muted">同じURL・同じブラウザで継続して利用してください。</p></div>
+<section id="settings" class="screen">
+<div class="eyebrow">SETTINGS & BACKUP</div><h1 class="h1">設定</h1>
+<div class="card"><b>商品マスター</b><p class="sub">商品名・価格・画像を登録します。商品はイベント内で共通して使用できます。</p><button class="btn secondary" onclick="openProductForm()">商品を登録・編集</button><div id="masterProducts" style="margin-top:12px"></div></div>
+<div class="card"><b>バックアップ</b><p class="sub">イベント・開催日・商品・画像・現金・在庫・調整・締め履歴をJSONファイルに保存します。</p><button class="btn" onclick="exportBackup()">JSONバックアップを保存</button><div style="height:10px"></div><label class="file-label">バックアップから復元<input id="restoreFile" type="file" accept="application/json,.json" hidden onchange="importBackup(event)"></label></div>
+<div class="card"><b>このアプリについて</b><p class="sub">データはこの端末・このブラウザ内に保存されます。別端末とは自動同期されません。ブラウザのデータ消去や端末故障に備えて、定期的にバックアップしてください。</p><div class="badge green">ローカル保存 / オフライン対応</div></div>
 </section>
 </main>
-<nav>
- <button data-view="home" class="active">ホーム</button><button data-view="stock">在庫</button><button data-view="history">履歴</button><button data-view="settings">設定</button>
+<nav class="nav">
+<button class="active" data-screen="home" onclick="showScreen('home')"><span class="ni">⌂</span>ホーム</button>
+<button data-screen="inventory" onclick="showScreen('inventory')"><span class="ni">▦</span>在庫</button>
+<button data-screen="history" onclick="showScreen('history')"><span class="ni">◷</span>履歴</button>
+<button data-screen="settings" onclick="showScreen('settings')"><span class="ni">⚙</span>設定</button>
 </nav>
-<footer>データは端末内に保存されます。定期的にバックアップしてください。</footer>
+</div>
 
+<dialog id="productDialog" style="border:0;border-radius:20px;padding:20px;width:min(92vw,480px);box-shadow:0 20px 60px #0003">
+<form method="dialog" id="productForm">
+<div class="row"><h3 style="margin:0">商品登録</h3><button class="iconbtn" value="cancel" aria-label="閉じる">×</button></div>
+<input id="productId" type="hidden">
+<div class="field"><label>商品名</label><input id="productName" class="input" required placeholder="例：新刊A"></div>
+<div class="field"><label>販売価格（円）</label><input id="productPrice" class="input" type="number" min="0" step="1" required inputmode="numeric" placeholder="1000"></div>
+<div class="field"><label>商品画像（任意）</label><input id="productImage" class="input" type="file" accept="image/*"></div>
+<div class="btnrow"><button type="button" class="btn secondary" onclick="deleteProduct()">商品を削除</button><button type="button" class="btn" onclick="saveProduct()">保存する</button></div>
+</form></dialog>
 <script>
-"use strict";
-const DB_NAME="doujinSalesDB", DB_VERSION=1;
 const DENOMS=[10000,5000,1000,500,100,50,10];
-let db, state=null, editingProductId=null, selectedImage=null, draftCash={}, draftStock={};
-const $=id=>document.getElementById(id);
-const yen=n=>"¥"+(Number(n)||0).toLocaleString("ja-JP");
-const uid=()=>crypto.randomUUID?crypto.randomUUID():"id-"+Date.now()+"-"+Math.random().toString(16).slice(2);
-const now=()=>new Date().toISOString();
-function openDB(){return new Promise((resolve,reject)=>{const r=indexedDB.open(DB_NAME,DB_VERSION);r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains("app"))d.createObjectStore("app");};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});}
-function readState(){return new Promise((resolve,reject)=>{const tx=db.transaction("app","readonly"),r=tx.objectStore("app").get("state");r.onsuccess=()=>resolve(r.result||null);r.onerror=()=>reject(r.error);});}
-function writeState(){return new Promise((resolve,reject)=>{const tx=db.transaction("app","readwrite");tx.objectStore("app").put(state,"state");tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});}
-function currentEvent(){return state.events.find(x=>x.id===state.currentEventId)||state.events[0]||null;}
-function currentDay(){const e=currentEvent();return e?.days.find(x=>x.id===state.currentDayId)||e?.days[e.days.length-1]||null;}
-function products(){const e=currentEvent();return e?e.products.filter(p=>!p.archived):[];}
-function activeCloses(d=currentDay()){return (d?.closes||[]).filter(c=>!c.cancelled);}
-function latestClose(d=currentDay()){return activeCloses(d).slice(-1)[0]||null;}
-function moneyCount(counts){return DENOMS.reduce((s,v)=>s+v*(Number(counts?.[v])||0),0);}
-function cashAdjustments(d){return d.cashAdjustments||[];}
-function stockAdjustments(d,pid){return (d.stockAdjustments||[]).filter(a=>a.productId===pid);}
-function appliedAdjSum(list,from,to,type){return list.filter(a=>a.createdAt>from&&a.createdAt<=to&&a.type===type).reduce((s,a)=>s+a.amount,0);}
-function stockAdjSum(d,pid,from,to,type){return stockAdjustments(d,pid).filter(a=>a.createdAt>from&&a.createdAt<=to&&a.type===type).reduce((s,a)=>s+a.qty,0);}
-function show(view){document.querySelectorAll(".view").forEach(x=>x.classList.add("hidden"));$(view).classList.remove("hidden");document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===view));render();}
-function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function ensureDayDefaults(d){d.cashCounts??=Object.fromEntries(DENOMS.map(x=>[x,null]));d.startCashCounts??=Object.fromEntries(DENOMS.map(x=>[x,null]));d.startCashSet??=false;d.startStocks??={};d.stockCounts??={};d.cashAdjustments??=[];d.stockAdjustments??=[];d.closes??=[];}
-async function render(){
- const e=currentEvent(),d=currentDay();
- $("headerSub").textContent=e?(e.name+" / "+(d?d.date:"開催日未設定")):"イベント未作成";
- $("eventSelect").innerHTML=state.events.map(x=>`<option value="${x.id}" ${x.id===e?.id?"selected":""}>${escapeHtml(x.name)}</option>`).join("");
- $("daySelect").innerHTML=e?e.days.map(x=>`<option value="${x.id}" ${x.id===d?.id?"selected":""}>${escapeHtml(x.date)}</option>`).join(""):"";
- if(!e||!d){$("eventSummary").innerHTML='<div class="notice">まずイベントと開催日を作成してください。</div>';["homeCash","homeSales","homeDiff","homeCloses"].forEach(id=>$(id).textContent=id==="homeCloses"?"0":yen(0));}
- else{
-  ensureDayDefaults(d);const c=latestClose(d);$("eventSummary").innerHTML=`<div class="muted">${escapeHtml(e.name)} ・ ${escapeHtml(d.date)} ・ ${escapeHtml(d.status||"準備中")}</div>`;
-  $("homeCash").textContent=yen(c?.cashSales||0);$("homeSales").textContent=yen(c?.productSales||0);$("homeDiff").textContent=yen(c?.difference||0);$("homeCloses").textContent=activeCloses(d).length;
- }
- renderHomeProducts();renderProducts();renderCash();renderStock();renderClose();renderHistory();
-}
-function renderHomeProducts(){const ps=products();$("homeProducts").innerHTML=ps.length?ps.slice(0,5).map(p=>`<div class="row"><div class="grow"><div class="name">${escapeHtml(p.name)}</div><div class="muted">${yen(p.price)}</div></div></div>`).join(""):'<div class="muted">商品はまだ登録されていません。</div>';}
-function renderProducts(){
- const ps=products();$("productList").innerHTML=ps.length?ps.map(p=>`<div class="row">${p.image?`<img class="thumb" src="${p.image}" alt="">`:""}<div class="grow"><div class="name">${escapeHtml(p.name)}</div><div class="muted">${yen(p.price)}</div></div><button class="secondary" data-edit="${p.id}">編集</button><button class="secondary" data-archive="${p.id}">終了</button></div>`).join(""):'<div class="muted">商品がありません。</div>';
- document.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>editProduct(b.dataset.edit));document.querySelectorAll("[data-archive]").forEach(b=>b.onclick=async()=>{const p=currentEvent().products.find(x=>x.id===b.dataset.archive);if(confirm(`「${p.name}」をアーカイブしますか？`)){p.archived=true;p.updatedAt=now();await writeState();render();}});
-}
-function editProduct(id){const p=currentEvent().products.find(x=>x.id===id);editingProductId=id;$("productFormTitle").textContent="商品を編集";$("pName").value=p.name;$("pPrice").value=p.price;selectedImage=p.image||null;$("imagePreview").innerHTML=p.image?`<img class="thumb" src="${p.image}">`:"";window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});}
-function resetProductForm(){editingProductId=null;selectedImage=null;$("pName").value="";$("pPrice").value="";$("pImage").value="";$("imagePreview").innerHTML="";$("productFormTitle").textContent="商品を追加";}
-async function imageToData(file){return new Promise((resolve,reject)=>{const img=new Image(),url=URL.createObjectURL(file);img.onload=()=>{const max=320,scale=Math.min(1,max/Math.max(img.width,img.height));const w=Math.round(img.width*scale),h=Math.round(img.height*scale),c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(img,0,0,w,h);URL.revokeObjectURL(url);resolve(c.toDataURL("image/jpeg",.78));};img.onerror=reject;img.src=url;});}
-$("pImage").onchange=async e=>{const f=e.target.files[0];if(f){try{selectedImage=await imageToData(f);$("imagePreview").innerHTML=`<img class="thumb" src="${selectedImage}">`;}catch{alert("画像を読み込めませんでした。");}}};
-$("saveProduct").onclick=async()=>{const e=currentEvent();if(!e){alert("先にイベントを作成してください。");return;}const name=$("pName").value.trim(),price=Number($("pPrice").value);if(!name||$("pPrice").value===""||!Number.isInteger(price)||price<0){alert("商品名と0円以上の整数価格を入力してください。");return;}if(editingProductId){const p=e.products.find(x=>x.id===editingProductId);p.name=name;p.price=price;p.image=selectedImage;p.updatedAt=now();}else e.products.push({id:uid(),name,price,image:selectedImage,createdAt:now(),updatedAt:now(),archived:false});await writeState();resetProductForm();render();};
-$("cancelProduct").onclick=resetProductForm;
-function renderCash(){
- const d=currentDay();if(!d){$("cashInputs").innerHTML="";return;}ensureDayDefaults(d);
- $("cashInputs").innerHTML=DENOMS.map(v=>`<div class="row"><div class="grow">${v.toLocaleString("ja-JP")}円</div><input aria-label="${v}円の枚数" type="number" min="0" step="1" inputmode="numeric" data-denom="${v}" value="${draftCash[v]??(d.cashCounts[v]??"")}"><span>枚</span></div>`).join("");
- document.querySelectorAll("[data-denom]").forEach(i=>i.oninput=()=>{draftCash[i.dataset.denom]=i.value;updateCashTotal();});
- updateCashTotal();$("startCashTotal").value=d.startCashTotalOverride??moneyCount(d.startCashCounts);$("cashAdjList").innerHTML=d.cashAdjustments.slice().reverse().map(a=>`<div class="row"><div class="grow">${a.type==="in"?"追加":"取り出し"} ${yen(a.amount)}<div class="muted">${escapeHtml(a.reason)} ・ ${new Date(a.createdAt).toLocaleString("ja-JP")}</div></div></div>`).join("");
-}
-function cashDraft(){const o={};DENOMS.forEach(v=>{const x=draftCash[v]??currentDay()?.cashCounts?.[v];o[v]=x===""||x==null?null:Number(x);});return o;}
-function updateCashTotal(){const c=cashDraft();$("cashTotal").textContent=yen(moneyCount(c));}
-$("saveCash").onclick=async()=>{const d=currentDay();if(!d)return;const startRaw=$("startCashTotal").value;if(startRaw===""||!Number.isInteger(Number(startRaw))||Number(startRaw)<0){alert("開始現金合計を0円以上の整数で入力してください。");return;}d.startCashTotalOverride=Number(startRaw);d.startCashSet=true;const c=cashDraft();for(const v of DENOMS){if(c[v]!==null&&(!Number.isInteger(c[v])||c[v]<0)){alert("枚数は0以上の整数で入力してください。");return;}}d.cashCounts=c;await writeState();alert("現金枚数を保存しました。");render();};
-$("addCashAdj").onclick=async()=>{const d=currentDay(),amount=Number($("cashAdjAmount").value),reason=$("cashAdjReason").value.trim();if(!d||!Number.isInteger(amount)||amount<=0||!reason){alert("金額と理由を入力してください。");return;}d.cashAdjustments.push({id:uid(),type:$("cashAdjType").value,amount,reason,createdAt:now()});$("cashAdjAmount").value="";$("cashAdjReason").value="";await writeState();render();};
-function renderStock(){
- const d=currentDay(),ps=products();if(!d){$("stockInputs").innerHTML="";return;}ensureDayDefaults(d);
- $("stockInputs").innerHTML=ps.map(p=>`<div class="row"><div class="grow"><div class="name">${escapeHtml(p.name)}</div><div class="muted">開始在庫 <input aria-label="${escapeHtml(p.name)}の開始在庫" type="number" min="0" step="1" inputmode="numeric" data-startstock="${p.id}" style="max-width:82px;padding:6px" value="${d.startStocks[p.id]??""}" placeholder="未設定"> 個</div></div><input aria-label="${escapeHtml(p.name)}の残在庫" type="number" min="0" step="1" inputmode="numeric" data-stock="${p.id}" placeholder="残数" value="${draftStock[p.id]??(d.stockCounts[p.id]??"")}"><span>個</span></div>`).join("")||'<div class="muted">商品を先に登録してください。</div>';
- document.querySelectorAll("[data-stock]").forEach(i=>i.oninput=()=>draftStock[i.dataset.stock]=i.value);
- document.querySelectorAll("[data-startstock]").forEach(i=>i.onchange=async()=>{const n=Number(i.value);if(i.value===""||!Number.isInteger(n)||n<0){alert("開始在庫は0以上の整数で入力してください。");i.value=d.startStocks[i.dataset.startstock]??"";return;}d.startStocks[i.dataset.startstock]=n;await writeState();renderClose();});
- $("stockAdjProduct").innerHTML=ps.map(p=>`<option value="${p.id}">${escapeHtml(p.name)}</option>`).join("");
- $("stockAdjList").innerHTML=d.stockAdjustments.slice().reverse().map(a=>{const p=currentEvent().products.find(x=>x.id===a.productId);return `<div class="row"><div class="grow">${escapeHtml(p?.name||"商品")} ${a.type==="in"?"+" : "−"}${a.qty}個<div class="muted">${escapeHtml(a.reason)} ・ ${new Date(a.createdAt).toLocaleString("ja-JP")}</div></div></div>`;}).join("");
-}
-$("saveStock").onclick=async()=>{const d=currentDay();if(!d)return;const o={...d.stockCounts};for(const p of products()){const x=draftStock[p.id]??o[p.id];if(x===""||x==null)o[p.id]=null;else{const n=Number(x);if(!Number.isInteger(n)||n<0){alert("在庫は0以上の整数で入力してください。");return;}o[p.id]=n;}}d.stockCounts=o;await writeState();alert("在庫数を保存しました。");render();};
-$("addStockAdj").onclick=async()=>{const d=currentDay(),pid=$("stockAdjProduct").value,qty=Number($("stockAdjQty").value),reason=$("stockAdjReason").value.trim();if(!d||!pid||!Number.isInteger(qty)||qty<=0||!reason){alert("商品・数量・理由を入力してください。");return;}d.stockAdjustments.push({id:uid(),productId:pid,type:$("stockAdjType").value,qty,reason,createdAt:now()});$("stockAdjQty").value="";$("stockAdjReason").value="";await writeState();render();};
-function calcClose(d){
- const prev=latestClose(d),prevAt=prev?.createdAt||d.startedAt||"0000-01-01T00:00:00.000Z",end=now();
- const counts={...d.cashCounts};const missingCash=DENOMS.filter(v=>counts[v]===null||counts[v]===undefined);
- const ps=products(),missingStock=ps.filter(p=>d.stockCounts[p.id]===null||d.stockCounts[p.id]===undefined);
- const cashNow=moneyCount(counts),startCash=(d.startCashTotalOverride!==undefined?d.startCashTotalOverride:moneyCount(d.startCashCounts));
- const adjIn=appliedAdjSum(d.cashAdjustments,prevAt,end,"in"),adjOut=appliedAdjSum(d.cashAdjustments,prevAt,end,"out");
- const periodCash=cashNow-(prev?.cashTotal??startCash)-adjIn+adjOut;
- const cashSales=(prev?.cashSales||0)+periodCash;
- let productPeriod=0,details=[];
- for(const p of ps){
-  const start=(prev&&Object.prototype.hasOwnProperty.call(prev.stockSnapshot,p.id))?prev.stockSnapshot[p.id]:(d.startStocks[p.id]??null),endStock=d.stockCounts[p.id];
-  const inQty=stockAdjSum(d,p.id,prevAt,end,"in"),outQty=stockAdjSum(d,p.id,prevAt,end,"out");
-  const sold=(start==null||endStock==null)?null:start-endStock-outQty+inQty;
-  const price=p.price;
-  const sales=sold===null?null:sold*price;
-  if(sales!==null)productPeriod+=sales;
-  details.push({productId:p.id,name:p.name,price,startStock:start,endStock,sold,sales,stockIn:inQty,stockOut:outQty,image:p.image||null});
- }
- const productSales=(prev?.productSales||0)+productPeriod;
- return {missingCash,missingStock,cashNow,cashSales,productSales,difference:cashSales-productSales,periodCash,productPeriod,details,adjIn,adjOut,prevAt,end,valid:!missingCash.length&&!missingStock.length&&d.startCashSet&&ps.every(p=>Number.isInteger(d.startStocks[p.id]))};
-}
-function renderClose(){
- const d=currentDay();if(!d){$("closeValidation").innerHTML="開催日を作成してください。";$("confirmClose").disabled=true;return;}
- const c=calcClose(d);$("closeCash").textContent=yen(c.cashSales);$("closeSales").textContent=yen(c.productSales);$("closeDiff").textContent=yen(c.difference);$("closePeriod").textContent=yen(c.productPeriod);
- const issues=[];if(!d.startCashSet)issues.push("開始現金が未登録");if(c.missingCash.length)issues.push("現金金種の未入力："+c.missingCash.join("円・")+"円");if(c.missingStock.length)issues.push("在庫未入力："+c.missingStock.map(p=>p.name).join("、"));if(!products().length)issues.push("商品が登録されていません");
- $("closeValidation").innerHTML=issues.length?`<div class="notice warn">${issues.map(escapeHtml).join("<br>")}</div>`:'<div class="notice">現金・在庫の入力を確認しました。締め確定できます。</div>';
- $("closeBreakdown").innerHTML="<h3>商品別内訳（今回期間）</h3>"+c.details.map(x=>`<div class="row"><div class="grow">${escapeHtml(x.name)}<div class="muted">${x.sold===null?"未計算":`${x.sold}個 × ${yen(x.price)}`}</div></div><strong>${x.sales===null?"—":yen(x.sales)}</strong></div>`).join("");
- $("confirmClose").disabled=!c.valid;
-}
-$("confirmClose").onclick=async()=>{const d=currentDay();if(!d)return;const c=calcClose(d);if(!c.valid){alert("未入力項目があります。");return;}if(!confirm(`累計現金売上 ${yen(c.cashSales)}\n累計商品売上 ${yen(c.productSales)}\n差額 ${yen(c.difference)}\n\nこの内容で締めを確定しますか？`))return;
- const close={id:uid(),createdAt:c.end,cashCounts:{...d.cashCounts},cashTotal:c.cashNow,cashSales:c.cashSales,productSales:c.productSales,difference:c.difference,periodCashSales:c.periodCash,periodProductSales:c.productPeriod,details:c.details.map(x=>({...x})),stockSnapshot:Object.fromEntries(c.details.map(x=>[x.productId,x.endStock])),appliedCashAdjustmentIds:d.cashAdjustments.filter(a=>a.createdAt>c.prevAt&&a.createdAt<=c.end).map(a=>a.id),appliedStockAdjustmentIds:d.stockAdjustments.filter(a=>a.createdAt>c.prevAt&&a.createdAt<=c.end).map(a=>a.id),cancelled:false};
- d.closes.push(close);d.cashCounts=Object.fromEntries(DENOMS.map(v=>[v,null]));d.stockCounts={};draftCash={};draftStock={};await writeState();alert("締めを確定しました。");show("history");};
-function renderHistory(){const d=currentDay();if(!d){$("historyList").innerHTML="開催日を作成してください。";return;}const list=(d.closes||[]).slice().reverse();$("historyList").innerHTML=list.length?list.map(c=>`<div class="panel"><div class="row"><div class="grow"><strong>${c.cancelled?"取消済み":"締め"} ・ ${new Date(c.createdAt).toLocaleString("ja-JP")}</strong><div class="muted">現金 ${yen(c.cashSales)} / 商品 ${yen(c.productSales)} / 差額 ${yen(c.difference)}</div></div>${!c.cancelled?`<button class="danger" data-cancel="${c.id}">取消</button>`:""}</div><details><summary>商品別内訳</summary>${c.details.map(x=>`<div class="row"><div class="grow">${escapeHtml(x.name)} <span class="muted">${x.sold}個 × ${yen(x.price)}</span></div><strong>${yen(x.sales)}</strong></div>`).join("")}</details></div>`).join(""):'<div class="muted">締め履歴はありません。</div>';
- document.querySelectorAll("[data-cancel]").forEach(b=>b.onclick=async()=>{const idx=d.closes.findIndex(x=>x.id===b.dataset.cancel);if(idx<0)return;if(idx!==d.closes.length-1){alert("この簡易版では最新の締めのみ取消できます。後続締めがある場合は先に後続の締めを整理してください。");return;}if(confirm("この締めを取消します。履歴自体は削除されず、集計から除外されます。よろしいですか？")){d.closes[idx].cancelled=true;d.closes[idx].cancelledAt=now();await writeState();render();}});
-}
-async function createEvent(){const name=prompt("イベント名を入力してください");if(!name?.trim())return;const e={id:uid(),name:name.trim(),createdAt:now(),products:[],days:[]};state.events.push(e);state.currentEventId=e.id;await writeState();await createDay(false);}
-async function createDay(ask=true){const e=currentEvent();if(!e)return;if(e.days.length&&ask&&!confirm("新しい開催日を追加しますか？"))return;const date=prompt("開催日を入力してください（例：2026-12-30）",new Date().toISOString().slice(0,10));if(!date)return;const d={id:uid(),date,status:"準備中",startedAt:now(),startCashCounts:Object.fromEntries(DENOMS.map(v=>[v,null])),startCashSet:false,startStocks:{},cashCounts:Object.fromEntries(DENOMS.map(v=>[v,null])),stockCounts:{},cashAdjustments:[],stockAdjustments:[],closes:[]};e.days.push(d);state.currentDayId=d.id;await writeState();const raw=prompt("開始時点の現金合計（円）を入力してください。金種内訳は現金管理画面で入力できます。","0");if(raw!==null&&Number.isInteger(Number(raw))&&Number(raw)>=0){d.startCashCounts=Object.fromEntries(DENOMS.map(v=>[v,null]));d.startCashTotalOverride=Number(raw);d.startCashSet=true;}const ps=e.products;for(const p of ps){const n=prompt(`${p.name} の開始在庫数`, "0");if(n!==null&&Number.isInteger(Number(n))&&Number(n)>=0)d.startStocks[p.id]=Number(n);}await writeState();render();}
-$("newEvent").onclick=createEvent;$("newDay").onclick=()=>createDay(true);
-$("eventSelect").onchange=async()=>{state.currentEventId=$("eventSelect").value;const e=currentEvent();state.currentDayId=e?.days.at(-1)?.id||null;draftCash={};draftStock={};await writeState();render();};
-$("daySelect").onchange=async()=>{state.currentDayId=$("daySelect").value;draftCash={};draftStock={};await writeState();render();};
-document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>show(b.dataset.view));document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>show(b.dataset.go));$("goProducts").onclick=()=>show("products");
-$("exportData").onclick=async()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`doujin-backup-${new Date().toISOString().slice(0,10)}.json`;a.click();URL.revokeObjectURL(a.href);};
-$("importButton").onclick=()=>$("importFile").click();
-$("importFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const parsed=JSON.parse(await f.text());if(!parsed||!Array.isArray(parsed.events))throw Error("形式が違います");if(!confirm("現在のデータをすべて置き換えて復元します。事前にバックアップしましたか？"))return;state=parsed;state.events.forEach(ev=>ev.days.forEach(ensureDayDefaults));await writeState();draftCash={};draftStock={};alert("復元しました。");render();}catch(err){alert("復元できませんでした。ファイル形式を確認してください。");}finally{e.target.value="";}};
-async function init(){
- db=await openDB();state=await readState();if(!state)state={events:[],currentEventId:null,currentDayId:null,version:1};state.events??=[];state.events.forEach(e=>{e.products??=[];e.days??=[];e.days.forEach(ensureDayDefaults);});
- if(!state.currentEventId&&state.events[0])state.currentEventId=state.events[0].id;
- if(!state.currentDayId&&currentEvent()?.days.length)state.currentDayId=currentEvent().days.at(-1).id;
- await writeState();render();
- if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
-}
-init().catch(e=>{console.error(e);alert("アプリの初期化に失敗しました。ブラウザのストレージ設定を確認してください。");});
+const yen=n=>'¥'+Math.round(Number(n)||0).toLocaleString('ja-JP');
+const todayISO=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36);
+let db, state={event:{name:'',status:'準備中'},dates:[],products:[],days:{},selectedDate:null};
+let calYear=new Date().getFullYear(),calMonth=new Date().getMonth(),selectedCalendar=todayISO();
+function openDB(){return new Promise((resolve,reject)=>{const r=indexedDB.open('doujin-sales-manager',1);r.onupgradeneeded=()=>r.result.createObjectStore('app',{keyPath:'id'});r.onsuccess=()=>{db=r.result;resolve()};r.onerror=()=>reject(r.error)})}
+function loadState(){return new Promise(resolve=>{const tx=db.transaction('app','readonly'),r=tx.objectStore('app').get('main');r.onsuccess=()=>{if(r.result?.data)state=r.result.data;resolve()};r.onerror=()=>resolve()})}
+function persist(){return new Promise((resolve,reject)=>{const tx=db.transaction('app','readwrite');tx.objectStore('app').put({id:'main',data:state});tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error)})}
+function day(){if(!state.selectedDate)return null;return state.days[state.selectedDate]||null}
+function ensureDay(date=state.selectedDate){if(!date)return null;if(!state.days[date])state.days[date]={cash:{},cashSaved:false,inventory:{},inventorySaved:false,cashAdjustments:[],stockAdjustments:[],closings:[],started:false};return state.days[date]}
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.screen===id));render();window.scrollTo(0,0)}
+function fmtDate(s){if(!s)return '未選択';const [y,m,d]=s.split('-').map(Number);return `${y}年${m}月${d}日`}
+function activeDate(){return state.selectedDate||state.dates[0]||null}
+function setDate(date){state.selectedDate=date;ensureDay(date);persist();render()}
+function render(){renderHome();renderCalendar();renderDates();renderInventory();renderCash();renderClosing();renderHistory();renderMaster()}
+function renderHome(){document.getElementById('homeEvent').textContent=state.event.name||'イベントを登録してください';document.getElementById('homeDate').textContent=state.selectedDate?fmtDate(state.selectedDate):'開催日未選択';const d=day();document.getElementById('eventStatus').textContent=d?.started?'開催中':(state.event.name?'準備中':'未設定');const last=d?.closings?.filter(x=>!x.cancelled).slice(-1)[0];document.getElementById('latestClosing').innerHTML=last?`<div class="row"><b>第${last.round}回締め</b><span class="sub">${new Date(last.at).toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'})}</span></div><div class="row"><span class="sub">現金売上</span><b>${yen(last.cashSales)}</b></div><div class="row"><span class="sub">在庫計算売上</span><b>${yen(last.stockSales)}</b></div><div class="divider"></div><div class="row"><b>差額</b><b class="${last.diff>=0?'positive':'negative'}">${last.diff>=0?'+':''}${yen(last.diff)}</b></div>`:'<div class="empty">締め履歴はまだありません</div>'}
+function saveEvent(){state.event.name=document.getElementById('eventName').value.trim();persist().then(()=>{alert('イベント名を保存しました');render()})}
+function renderCalendar(){document.getElementById('eventName').value=state.event.name||'';const label=new Date(calYear,calMonth,1);document.getElementById('monthLabel').textContent=`${calYear}年${calMonth+1}月`;document.getElementById('selectedDateLabel').textContent=selectedCalendar?fmtDate(selectedCalendar):'日付を選択してください';const first=new Date(calYear,calMonth,1).getDay(),last=new Date(calYear,calMonth+1,0).getDate();let html=['日','月','火','水','木','金','土'].map(x=>`<div class="cal-head">${x}</div>`).join('');for(let i=0;i<first;i++)html+='<div class="cal-day blank"></div>';for(let d=1;d<=last;d++){const iso=`${calYear}-${String(calMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`,sel=selectedCalendar===iso,reg=state.dates.includes(iso);html+=`<button class="cal-day ${sel?'selected':''} ${reg?'registered':''}" onclick="pickDate('${iso}')">${d}</button>`}document.getElementById('calendar').innerHTML=html}
+function moveMonth(n){calMonth+=n;if(calMonth<0){calMonth=11;calYear--}if(calMonth>11){calMonth=0;calYear++}renderCalendar()}
+function pickDate(s){selectedCalendar=s;renderCalendar()}
+function addEventDate(){if(!selectedCalendar)return; if(!state.dates.includes(selectedCalendar))state.dates.push(selectedCalendar);state.dates.sort();state.selectedDate=selectedCalendar;ensureDay(selectedCalendar);persist().then(()=>{render();alert('開催日を登録しました')})}
+function renderDates(){const el=document.getElementById('eventDates');if(!state.dates.length){el.innerHTML='<div class="empty">開催日がまだ登録されていません</div>';return}el.innerHTML=state.dates.map(s=>`<div class="list-card"><div class="row"><div><b>${fmtDate(s)}</b><div class="sub">${state.days[s]?.started?'開催中':'準備中'}</div></div><div class="btnrow"><button class="btn small ${state.selectedDate===s?'':'secondary'}" onclick="setDate('${s}')">${state.selectedDate===s?'選択中':'この日を選択'}</button></div></div></div>`).join('')}
+function openProductForm(id=''){const p=state.products.find(x=>x.id===id);document.getElementById('productId').value=p?.id||'';document.getElementById('productName').value=p?.name||'';document.getElementById('productPrice').value=p?.price??'';document.getElementById('productImage').value='';document.getElementById('productDialog').showModal()}
+function saveProduct(){const id=document.getElementById('productId').value,name=document.getElementById('productName').value.trim(),price=Number(document.getElementById('productPrice').value);if(!name||!Number.isFinite(price)||price<0){alert('商品名と販売価格を入力してください');return}const file=document.getElementById('productImage').files[0];const commit=img=>{let p=state.products.find(x=>x.id===id);if(!p){p={id:uid(),createdAt:Date.now()};state.products.push(p)}p.name=name;p.price=price;if(img!==undefined)p.image=img;persist().then(()=>{document.getElementById('productDialog').close();render()})};if(file){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),max=320,scale=Math.min(1,max/Math.max(im.width,im.height));c.width=Math.round(im.width*scale);c.height=Math.round(im.height*scale);c.getContext('2d').drawImage(im,0,0,c.width,c.height);commit(c.toDataURL('image/jpeg',.72))};im.src=r.result};r.readAsDataURL(file)}else commit(undefined)}
+function deleteProduct(){const id=document.getElementById('productId').value;if(!id)return alert('削除対象の商品がありません');if(!confirm('この商品を削除しますか？過去の締め履歴には影響しません。'))return;state.products=state.products.filter(p=>p.id!==id);persist().then(()=>{document.getElementById('productDialog').close();render()})}
+function productDayData(d,p){if(!d.inventory[p.id])d.inventory[p.id]={start:null,remaining:null};return d.inventory[p.id]}
+function renderInventory(){const d=day(),el=document.getElementById('inventoryList');if(!d){el.innerHTML='<div class="empty">先にイベント・開催日を登録してください</div>';document.getElementById('inventoryEstimate').textContent=yen(0);return}if(!state.products.length){el.innerHTML='<div class="empty">商品がありません。「商品追加」から登録してください。</div>';document.getElementById('inventoryEstimate').textContent=yen(0);return}el.innerHTML=state.products.map(p=>{const x=productDayData(d,p),start=x.start??'',remain=x.remaining??'';return `<div class="list-card"><div class="product-row">${p.image?`<img class="thumb" src="${p.image}" alt="">`:''}<div class="product-main"><b>${esc(p.name)}</b><div class="product-meta">販売価格 ${yen(p.price)} ・ 開始在庫 ${start===''?'未登録':start+'冊'}</div></div><button class="btn small secondary" onclick="openProductForm('${p.id}')">編集</button></div><div class="divider"></div><div class="row"><label class="sub" for="stock-${p.id}">現在の残数</label><input id="stock-${p.id}" class="stock-input" type="number" min="0" step="1" inputmode="numeric" placeholder="冊数" value="${remain}" onchange="setRemaining('${p.id}',this.value)"></div><div class="field"><label>開始在庫（当日分）</label><input class="input num" type="number" min="0" inputmode="numeric" value="${start}" placeholder="持ち込み数" onchange="setStartStock('${p.id}',this.value)"></div></div>`}).join('');document.getElementById('inventoryEstimate').textContent=yen(calcStockSales(d))}
+function setRemaining(id,v){const d=day();if(!d)return;productDayData(d,state.products.find(p=>p.id===id)).remaining=v===''?null:Math.max(0,Number(v));persist();renderInventory()}
+function setStartStock(id,v){const d=day();if(!d)return;productDayData(d,state.products.find(p=>p.id===id)).start=v===''?null:Math.max(0,Number(v));persist();renderInventory()}
+function calcStockSales(d){if(!d)return 0;return state.products.reduce((sum,p)=>{const x=d.inventory[p.id];if(!x||x.start==null||x.remaining==null)return sum;const adj=(d.stockAdjustments||[]).filter(a=>a.productId===p.id).reduce((s,a)=>s+(a.type==='in'?a.qty:-a.qty),0);return sum+Math.max(0,Number(x.start)-Number(x.remaining)-adj)*Number(p.price)},0)}
+function saveInventory(){const d=day();if(!d)return alert('開催日を選択してください');const missing=state.products.filter(p=>!d.inventory[p.id]||d.inventory[p.id].start==null||d.inventory[p.id].remaining==null);if(missing.length){alert('開始在庫と現在の残数をすべて入力してください：'+missing.map(p=>p.name).join('、'));return}d.inventorySaved=true;persist().then(()=>alert('在庫入力を保存しました'))}
+function renderCash(){const d=day(),el=document.getElementById('denominations');if(!d){el.innerHTML='<div class="empty">開催日を登録してください</div>';return}const c=d.cash||{};el.innerHTML=DENOMS.map(v=>`<div class="denom-row"><div><div class="denom-name">${v.toLocaleString('ja-JP')}円</div><div class="denom-sub">小計 ${yen((Number(c[v])||0)*v)}</div></div><input class="count-input" type="number" min="0" step="1" inputmode="numeric" placeholder="枚数" value="${c[v]??''}" onchange="setCashCount(${v},this.value)"><div class="subtotal">${yen((Number(c[v])||0)*v)}</div></div>`).join('');const total=cashTotal(d);document.getElementById('cashTotal').textContent=yen(total);document.getElementById('cashTotalBottom').textContent=yen(total);document.getElementById('cashRound').textContent=`${fmtDate(state.selectedDate)} ・ 第${(d.closings?.length||0)+1}回締め`;document.getElementById('cashAdjustments').innerHTML=(d.cashAdjustments||[]).map(a=>`<div>・${a.type==='add'?'追加':'取り出し'} ${yen(a.amount)}：${esc(a.reason)} <span class="muted">${new Date(a.at).toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'})}</span></div>`).join('')||'調整履歴はありません'}
+function setCashCount(v,n){const d=day();if(!d)return;d.cash=d.cash||{};d.cash[v]=n===''?null:Math.max(0,Number(n));d.cashSaved=false;persist();renderCash()}
+function cashTotal(d){return DENOMS.reduce((s,v)=>s+(Number(d?.cash?.[v])||0)*v,0)}
+function cashComplete(d){return !!d&&DENOMS.every(v=>d.cash?.[v]!==undefined&&d.cash?.[v]!==null&&d.cash?.[v]!==''&&Number.isFinite(Number(d.cash[v])))}
+function saveCash(){const d=day();if(!d)return alert('開催日を選択してください');if(!cashComplete(d))return alert('7種類すべての金種の枚数を入力してください。0枚の場合も「0」と入力してください。');d.cashSaved=true;persist().then(()=>alert('現金入力を保存しました'))}
+function addCashAdjustment(){const d=day();if(!d)return alert('開催日を選択してください');const amount=Number(document.getElementById('cashAdjustAmount').value),reason=document.getElementById('cashAdjustReason').value.trim();if(!Number.isFinite(amount)||amount<=0||!reason)return alert('金額と理由を入力してください');d.cashAdjustments.push({id:uid(),type:document.getElementById('cashAdjustType').value,amount,reason,at:Date.now()});document.getElementById('cashAdjustAmount').value='';document.getElementById('cashAdjustReason').value='';persist().then(renderCash)}
+function calcCashSales(d){if(!d)return 0;const opening=Number(d.openingCash||0),adjust=(d.cashAdjustments||[]).reduce((s,a)=>s+(a.type==='add'?a.amount:-a.amount),0);return cashTotal(d)-opening-adjust}
+function calcInventorySales(d){return calcStockSales(d)}
+function renderClosing(){const d=day(),checks=document.getElementById('closingChecks');if(!d){checks.innerHTML='<div class="empty">開催日を登録してください</div>';return}const c=cashComplete(d),i=state.products.length>0&&state.products.every(p=>d.inventory[p.id]?.start!=null&&d.inventory[p.id]?.remaining!=null),savedCash=!!d.cashSaved,savedInv=!!d.inventorySaved;checks.innerHTML=[['金種7種類の入力',c],['現金入力の保存',savedCash],['全商品の開始在庫・残数',i],['在庫入力の保存',savedInv]].map(([t,ok])=>`<div class="checkline"><span class="${ok?'ok':'danger-text'}">${ok?'✓':'!'}</span>${t}<span class="sub" style="margin-left:auto">${ok?'確認済み':'未完了'}</span></div>`).join('');const ready=c&&savedCash&&i&&savedInv;document.getElementById('closingReady').textContent=ready?'確定可能':'確認が必要';document.getElementById('closingReady').className='badge '+(ready?'green':'amber');const cash=calcCashSales(d),stock=calcInventorySales(d),prior=d.closings.filter(x=>!x.cancelled).slice(-1)[0];document.getElementById('closingCash').textContent=yen(cash);document.getElementById('closingStock').textContent=yen(stock);document.getElementById('closingDiff').textContent=(cash-stock>=0?'+':'')+yen(cash-stock)}
+function confirmClosing(){const d=day();if(!d)return alert('開催日を選択してください');const ready=cashComplete(d)&&d.cashSaved&&state.products.length>0&&state.products.every(p=>d.inventory[p.id]?.start!=null&&d.inventory[p.id]?.remaining!=null)&&d.inventorySaved;if(!ready)return alert('現金・在庫の入力と保存をすべて完了してください');const cash=calcCashSales(d),stock=calcInventorySales(d),round=d.closings.length+1;if(!confirm(`第${round}回締めを確定しますか？\\n現金売上 ${yen(cash)}\\n商品売上 ${yen(stock)}\\n差額 ${yen(cash-stock)}`))return;d.closings.push({id:uid(),round,at:Date.now(),cashSales:cash,stockSales:stock,diff:cash-stock,cash:{...d.cash},inventory:JSON.parse(JSON.stringify(d.inventory)),cashAdjustments:JSON.parse(JSON.stringify(d.cashAdjustments)),stockAdjustments:JSON.parse(JSON.stringify(d.stockAdjustments||[])),cancelled:false});d.cashSaved=false;d.inventorySaved=false;persist().then(()=>{alert('締めを確定しました');render()})}
+function renderHistory(){const d=day(),list=document.getElementById('historyList');if(!d){list.innerHTML='<div class="empty">開催日を選択してください</div>';return}const valid=d.closings.filter(x=>!x.cancelled),last=valid.slice(-1)[0];document.getElementById('historyCash').textContent=yen(last?.cashSales||0);document.getElementById('historyCashSmall').textContent=yen(last?.cashSales||0);document.getElementById('historyStock').textContent=yen(last?.stockSales||0);document.getElementById('historyDiff').textContent=yen(last?.diff||0);list.innerHTML=d.closings.length?d.closings.slice().reverse().map(x=>`<div class="list-card history-item"><div class="row"><b>第${x.round}回締め</b><span class="badge ${x.cancelled?'amber':'green'}">${x.cancelled?'取消済み':'有効'}</span></div><div class="sub">${new Date(x.at).toLocaleString('ja-JP')}</div><div class="row" style="margin-top:8px"><span class="sub">現金売上</span><b>${yen(x.cashSales)}</b></div><div class="row"><span class="sub">在庫計算売上</span><b>${yen(x.stockSales)}</b></div><div class="row"><b>差額</b><b class="${x.diff>=0?'positive':'negative'}">${x.diff>=0?'+':''}${yen(x.diff)}</b></div>${!x.cancelled&&x===valid.slice(-1)[0]?`<button class="btn danger" style="margin-top:10px" onclick="cancelLatest('${x.id}')">最新の締めを取消</button>`:''}</div>`).join(''):'<div class="empty">締め履歴はまだありません</div>'}
+function cancelLatest(id){const d=day(),last=d?.closings.filter(x=>!x.cancelled).slice(-1)[0];if(!last||last.id!==id)return alert('最新の有効な締めのみ取消できます');if(!confirm('この締めを取消しますか？履歴は残ります。'))return;last.cancelled=true;last.cancelledAt=Date.now();persist().then(()=>{alert('締めを取消しました。再締めする場合は入力内容を確認してください。');render()})}
+function renderMaster(){document.getElementById('masterProducts').innerHTML=state.products.length?state.products.map(p=>`<div class="row" style="padding:8px 0;border-bottom:1px solid var(--line)"><div><b>${esc(p.name)}</b><div class="sub">${yen(p.price)}</div></div><button class="btn small secondary" onclick="openProductForm('${p.id}')">編集</button></div>`).join(''):'<div class="empty">商品はまだ登録されていません</div>'}
+function exportBackup(){const blob=new Blob([JSON.stringify({format:'doujin-sales-backup',version:1,exportedAt:new Date().toISOString(),data:state},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`doujin-sales-backup-${todayISO()}.json`;a.click();URL.revokeObjectURL(url)}
+function importBackup(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const obj=JSON.parse(r.result);if(obj.format!=='doujin-sales-backup'||!obj.data||!Array.isArray(obj.data.dates)||!obj.data.days)throw Error('形式が違います');if(!confirm('現在のデータをバックアップの内容で置き換えます。よろしいですか？'))return;state=obj.data;persist().then(()=>{alert('復元しました');render()})}catch(err){alert('復元できませんでした：'+err.message)}e.target.value=''};r.readAsText(f)}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+(async()=>{try{await openDB();await loadState();if(state.selectedDate){selectedCalendar=state.selectedDate;const [y,m]=selectedCalendar.split('-').map(Number);calYear=y;calMonth=m-1}else if(state.dates.length){state.selectedDate=state.dates[0];selectedCalendar=state.selectedDate}render();if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(()=>{})}catch(e){alert('アプリの保存領域を開けませんでした。ブラウザ設定をご確認ください。')}})();
 </script>
 </body></html>

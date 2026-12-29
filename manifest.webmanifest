@@ -1,9 +1,20 @@
 {
-  "name": "即売会 売上管理",
+  "id": "./",
+  "name": "即売会売上管理",
   "short_name": "売上管理",
+  "description": "即売会のイベント・頒布物・現金・在庫・売上を管理するアプリ",
+  "lang": "ja",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
   "background_color": "#f7f7f7",
   "theme_color": "#ffffff",
-  "lang": "ja"
+  "categories": ["productivity", "utilities"],
+  "icons": [
+    {"src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "./icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
 }

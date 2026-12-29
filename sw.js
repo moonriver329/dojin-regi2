@@ -1,5 +1,24 @@
-const CACHE='doujin-sales-v3-cache';
-const ASSETS=['./','./index.html','./manifest.webmanifest'];
-self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS))));
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k))))));
-self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(caches.match(e.request).then(hit=>hit||fetch(e.request).then(res=>{const copy=res.clone();caches.open(CACHE).then(c=>c.put(e.request,copy));return res}).catch(()=>caches.match('./index.html'))))});
+'use strict';
+const CACHE_NAME = 'doujin-sales-v4-shell';
+const BASE = new URL('./', self.registration.scope);
+const SHELL = [new URL('./', BASE).href, new URL('./index.html', BASE).href, new URL('./manifest.webmanifest', BASE).href, new URL('./icons/icon-192.png', BASE).href, new URL('./icons/icon-512.png', BASE).href, new URL('./icons/icon-maskable-512.png', BASE).href];
+self.addEventListener('install', event => {
+  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting()));
+});
+self.addEventListener('activate', event => {
+  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith('doujin-sales-') && key !== CACHE_NAME).map(key => caches.delete(key)))).then(() => self.clients.claim()));
+});
+self.addEventListener('fetch', event => {
+  const request = event.request;
+  if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
+  if (request.mode === 'navigate') {
+    event.respondWith(fetch(request).then(response => {
+      const copy = response.clone(); caches.open(CACHE_NAME).then(cache => cache.put(new URL('./index.html', BASE).href, copy)); return response;
+    }).catch(() => caches.match(new URL('./index.html', BASE).href)));
+    return;
+  }
+  event.respondWith(caches.match(request).then(cached => cached || fetch(request).then(response => {
+    if (response.ok) { const copy = response.clone(); caches.open(CACHE_NAME).then(cache => cache.put(request, copy)); }
+    return response;
+  })));
+});

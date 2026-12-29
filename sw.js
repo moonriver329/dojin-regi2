@@ -1,5 +1,5 @@
 'use strict';
-const CACHE_NAME = 'doujin-sales-v4-shell';
+const CACHE_NAME = 'doujin-sales-v5-shell';
 const BASE = new URL('./', self.registration.scope);
 const SHELL = [new URL('./', BASE).href, new URL('./index.html', BASE).href, new URL('./manifest.webmanifest', BASE).href, new URL('./icons/icon-192.png', BASE).href, new URL('./icons/icon-512.png', BASE).href, new URL('./icons/icon-maskable-512.png', BASE).href];
 self.addEventListener('install', event => {
